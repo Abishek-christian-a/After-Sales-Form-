@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Client Registration Form</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      background-attachment: fixed;
+      color: #fff;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 34px;
+      margin-top: 140px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    .navbar {
+      width: 100%;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      width: 90%;
+      max-width: 1300px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo img { height: 55px; }
+
+    form {
+      width: 400px;
+      margin: 20px auto;
+      background: rgba(255,255,255,0.18);
+      padding: 35px;
+      border-radius: 20px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+    }
+
+    label { display: block; margin-top: 12px; }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.25);
+      border: none;
+      font-size: 16px;
+      color: white;
+    }
+
+    button {
+      margin-top: 22px;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #6daedb, #0f2e4e);
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      cursor: pointer;
+      color: white;
+    }
+
+    #successModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      align-items: center;
+      justify-content: center;
+    }
+
+    #successModal .box {
+      background: rgba(255,255,255,0.25);
+      padding: 35px;
+      border-radius: 18px;
+      text-align: center;
+      width: 350px;
+      position: relative;
+    }
+
+    #modalClose {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      cursor: pointer;
+      font-size: 24px;
+      color: white;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <img src="image.png">
+    </div>
+  </div>
+</nav>
+
+<h2>Client Registration</h2>
+
+<form id="clientForm" action="https://formspree.io/f/xovgdavo" method="POST">
+  <label>Client Name : </label>
+  <input type="text" name="name" required>
+
+  <label>PAN NO / GST NO : </label>
+  <input type="text" name="pan_gst" placeholder="Enter PAN or GST Number" autocomplete="off" required>
+
+  <label>SERVICES :</label>
+  <input type="text" name="city" required>
+
+  <label>AMOUNT </label>
+  <input type="tel" name="phone" required>
+
+  <label>City : </label>
+  <input type="text" name="City" required>
+
+  <label>BALANCES / ADAVANCES / FULL PAYMENT : </label>
+  <textarea name="message" required></textarea>
+
+  <button type="submit">Submit</button>
+</form>
+
+<div id="successModal">
+  <div class="box">
+    <span id="modalClose">&times;</span>
+    <i class="fas fa-check-circle" style="font-size:55px;color:#9bfae4;"></i>
+    <h3>Submitted Successfully!</h3>
+    <p>Your details have been recorded.</p>
+    <button id="closeBtn">Close</button>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById("clientForm");
+const modal = document.getElementById("successModal");
+const closeX = document.getElementById("modalClose");
+const closeBtn = document.getElementById("closeBtn");
+
+closeX.onclick = closeBtn.onclick = () => modal.style.display = "none";
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const data = new FormData(form);
+
+  try {
+    let response = await fetch("https://formspree.io/f/xovgdavo", {
+      method: "POST",
+      body: data,
+      headers: { "Accept": "application/json" }
+    });
+
+    if (response.ok) {
+      form.reset();
+      modal.style.display = "flex";
+    } else {
+      alert("Submission failed. Try again.");
+    }
+  } catch (error) {
+    alert("Error: " + error.message);
+  }
+});
+</script>
+
+</body>
+</html>
